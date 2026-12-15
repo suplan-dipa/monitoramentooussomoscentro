@@ -22,7 +22,7 @@
   }
 
   const usaDrive = () => !!(C.drive.pasta && (C.drive.leitor || C.drive.apiKey || (C.drive.listas || []).length));
-  const arqDrive = f => ({ nome: f.name, id: f.id, mime: f.mimeType, modificado: f.modifiedTime, origem: 'drive' });
+  const arqDrive = f => ({ nome: f.name, id: f.id, mime: f.mimeType, modificado: f.modifiedTime, copia: f.copia, origem: 'drive' });
 
   // App da Web (ferramentas/leitor_drive.gs): sem cabeçalhos extras, para não disparar a pré-verificação de CORS
   async function doLeitor(params = '') {
@@ -33,18 +33,24 @@
     return j;
   }
 
-  // Lista pronta da pasta pública (ferramentas/listar_drive.py). A que vai junto com o site pode estar atrasada:
-  // por isso as planilhas dela não ficam guardadas no navegador e são baixadas do Drive a cada visita.
-  let listaDe = null;
+  // Lista pronta da pasta pública (ferramentas/listar_drive.py), feita pelo robô ou enviada junto com o site.
+  // Ela pode estar alguns minutos atrasada: por isso os arquivos não ficam guardados no navegador (guardar: false).
+  let listaDe = null, fonteLista = null;
   async function daLista() {
     let erro;
-    for (const url of C.drive.listas) {
+    // depois de ler a lista do robô, não volta para a do site, que é mais antiga
+    for (const [i, url] of C.drive.listas.entries()) {
+      if (fonteLista !== null && i > fonteLista) break;
       try {
         const r = await fetch(url, { cache: 'no-cache' });
         if (!r.ok) throw new Error(`lista de arquivos respondeu ${r.status}`);
         const j = await r.json();
-        listaDe = j.verificado_em;
-        return { pastas: j.pastas, guardar: /^https?:/.test(url) };
+        listaDe = j.verificado_em; fonteLista = i;
+        const base = new URL(url, location.href);
+        for (const f of Object.values(j.pastas).flat()) {
+          if (f.copia) f.copia = `${new URL(f.copia, base)}?v=${encodeURIComponent(f.modifiedTime)}`;
+        }
+        return { pastas: j.pastas, guardar: false };
       } catch (e) { erro = e; }
     }
     throw erro;
@@ -164,12 +170,25 @@
       return new Response(Uint8Array.from(atob(base64), c => c.charCodeAt(0)));
     }
     if (!C.drive.apiKey) {
-      // sem chave, o Google só entrega planilhas a páginas de outros sites; GeoJSON vem da cópia do site
-      if (!/\.xlsx$/i.test(arq.nome) && arq.mime !== 'application/vnd.google-apps.spreadsheet') throw new Error(`${arq.nome}: sem leitura direta do Drive`);
-      const r = await fetch(`https://docs.google.com/spreadsheets/d/${arq.id}/export?format=xlsx`, { cache: 'no-store', credentials: 'omit' });
-      // com limite de acessos ou arquivo fechado, o Google responde uma página HTML no lugar do arquivo
-      if (!r.ok || /text\/html/.test(r.headers.get('Content-Type') || '')) throw new Error(`${arq.nome}: o Drive não entregou o arquivo (${r.status})`);
-      return r;
+      const daCopia = async () => {
+        const r = await fetch(arq.copia);
+        if (!r.ok) throw new Error(`${arq.nome}: a cópia do robô respondeu ${r.status}`);
+        return r;
+      };
+      // sem chave, o Google só entrega planilhas a páginas de outros sites; GeoJSON vem da cópia do robô
+      if (!/\.xlsx$/i.test(arq.nome) && arq.mime !== 'application/vnd.google-apps.spreadsheet') {
+        if (!arq.copia) throw new Error(`${arq.nome}: sem leitura direta do Drive`);
+        return daCopia();
+      }
+      try {
+        const r = await fetch(`https://docs.google.com/spreadsheets/d/${arq.id}/export?format=xlsx`, { cache: 'no-store', credentials: 'omit' });
+        // com limite de acessos ou arquivo fechado, o Google responde uma página HTML no lugar do arquivo
+        if (!r.ok || /text\/html/.test(r.headers.get('Content-Type') || '')) throw new Error(`${arq.nome}: o Drive não entregou o arquivo (${r.status})`);
+        return r;
+      } catch (e) {
+        if (!arq.copia) throw e;
+        return daCopia();
+      }
     }
     const r = await fetch(arq.mime === 'application/vnd.google-apps.spreadsheet'
       ? `${API}/${arq.id}/export?mimeType=${encodeURIComponent(XLSX_MIME)}&key=${C.drive.apiKey}`
