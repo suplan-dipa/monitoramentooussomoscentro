@@ -11,7 +11,7 @@ const rsCompacto = v => {
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const linkProc = p => p && p !== '—' ? `<a href="mapa.html#${encodeURIComponent(p)}" title="Ver no Mapa 3D">${esc(p)}</a>` : esc(p);
 
-const st = { arquivos: [], dados: {}, i: 0, modo: 'acc', charts: {} };
+const st = { arquivos: [], dados: {}, falhas: [], i: 0, modo: 'acc', charts: {} };
 
 function fmtCelula(h, v) {
   if (v == null || v === '') return '—';
@@ -151,30 +151,30 @@ function render() {
   tabela('tb-fis', dd.Beneficios_Fiscais || [], ['Processo', 'Empreendimento', 'Benefício', 'Fundamento', 'Situação', valCol], [valCol]);
 }
 
-async function iniciar() {
-  const fonteEl = document.getElementById('fonte');
-  try {
-    st.arquivos = await D.mensais('beneficios');
-    const f = D.fonte();
-    fonteEl.innerHTML = f.link ? `<a href="${f.link}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto);
-    if (!st.arquivos.length) throw new Error('Nenhuma planilha BENEFICIOS_AAAA-MM na subpasta Benefícios');
-    const abas = ['Resumo', 'UR_Geradores', 'Transferencias', 'Receptores', 'Amis', 'Beneficios_Urbanisticos', 'Beneficios_Fiscais', 'UR_art4'];
-    await Promise.all(st.arquivos.map(async a => {
-      const wb = await D.planilha(a);
-      st.dados[a.mes] = Object.fromEntries(abas.map(n => [n, D.linhas(wb, n)]));
-    }));
-    st.i = st.arquivos.length - 1;
-    const sel = document.getElementById('mes');
-    sel.innerHTML = st.arquivos.map((a, i) => `<option value="${i}">${D.rotuloMes(a.mes)}</option>`).join('');
-    sel.value = st.i;
-    sel.onchange = () => { st.i = +sel.value; render(); };
-    document.querySelectorAll('#modo button').forEach(b => b.onclick = () => {
-      st.modo = b.dataset.m; document.querySelectorAll('#modo button').forEach(x => x.classList.toggle('on', x === b)); render();
-    });
-    render();
-  } catch (e) {
-    console.error(e);
-    fonteEl.innerHTML = `<span class="status critical">Não foi possível carregar as planilhas: ${esc(e.message)}</span>`;
-  }
+const ABAS = ['Resumo', 'UR_Geradores', 'Transferencias', 'Receptores', 'Amis', 'Beneficios_Urbanisticos', 'Beneficios_Fiscais', 'UR_art4'];
+function mostrarFonte() {
+  const f = D.fonte();
+  document.getElementById('fonte').innerHTML = (f.link ? `<a href="${f.link}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)) +
+    (st.falhas.length ? ` · <span class="status warning">não lida: ${esc(st.falhas.join(', '))}</span>` : '');
 }
-iniciar();
+async function carregar() {
+  const r = await D.carregarMeses('beneficios', wb => Object.fromEntries(ABAS.map(n => [n, D.linhas(wb, n)])), 'Resumo');
+  if (!r.arqs.length) throw new Error('nenhuma planilha BENEFICIOS_AAAA-MM legível na subpasta Benefícios');
+  // quem estava no último mês passa para o novo último; quem escolheu outro mês continua nele
+  const atual = st.arquivos.length && st.i < st.arquivos.length - 1 ? r.arqs.findIndex(a => a.mes === st.arquivos[st.i].mes) : -1;
+  st.arquivos = r.arqs; st.dados = r.dados; st.falhas = r.falhas;
+  st.i = atual >= 0 ? atual : st.arquivos.length - 1;
+  const sel = document.getElementById('mes');
+  sel.innerHTML = st.arquivos.map((a, i) => `<option value="${i}">${D.rotuloMes(a.mes)}</option>`).join('');
+  sel.value = st.i;
+  sel.onchange = () => { st.i = +sel.value; render(); };
+  mostrarFonte(); render();
+}
+document.querySelectorAll('#modo button').forEach(b => b.onclick = () => {
+  st.modo = b.dataset.m; document.querySelectorAll('#modo button').forEach(x => x.classList.toggle('on', x === b));
+  if (st.arquivos.length) render();
+});
+carregar().catch(e => {
+  console.error(e);
+  document.getElementById('fonte').innerHTML = `<span class="status critical">Não foi possível carregar as planilhas: ${esc(e.message)}</span>`;
+}).finally(() => D.aoMudar('beneficios', carregar, () => { if (st.arquivos.length) mostrarFonte(); }));

@@ -246,3 +246,8 @@ table.data a, .summary a { color: var(--accent); }
 .art3 .meta-bar { margin-bottom: 18px; }
 .art3 .spark { height: 46px; }
 @media (max-width: 960px) { .duo { grid-template-columns: 1fr; } }
+
+/* aviso de atualização automática dos dados */
+#aviso-atualizacao { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 50; max-width: 90vw; padding: 10px 16px;
+  border-radius: 8px; background: #104281; color: #fff; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+#aviso-atualizacao.on { opacity: 1; transform: translate(-50%, 0); }

@@ -8,7 +8,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const dec = un => un === 'razão' ? 3 : un === 'km²' ? 3 : un === 'm²' ? 2 : 0;
   const fmtV = (v, un) => un && un.startsWith('%') ? nf(v * 100, 1) + '%' : nf(v, dec(un));
-  const st = { arqs: [], linhas: {}, i: 0, charts: [] };
+  const st = { arqs: [], linhas: {}, falhas: [], i: 0, charts: [] };
 
   function render() {
     const mes = st.arqs[st.i].mes, rows = st.linhas[mes] || [];
@@ -53,22 +53,25 @@
     });
   }
 
-  (async () => {
-    try {
-      st.arqs = await D.mensais('indicadores');
-      if (!st.arqs.length) throw new Error('nenhuma planilha INDICADORES_AAAA-MM na subpasta INDICADORES');
-      await Promise.all(st.arqs.map(async a => { st.linhas[a.mes] = D.linhas(await D.planilha(a), 'Indicadores_art3'); }));
-      st.i = st.arqs.length - 1;
-      const sel = el.querySelector('#mes-art3');
-      sel.innerHTML = st.arqs.map((a, i) => `<option value="${i}">${D.rotuloMes(a.mes)}</option>`).join('');
-      sel.value = st.i; sel.onchange = () => { st.i = +sel.value; render(); };
-      const f = D.fonte();
-      el.querySelector('.fonte').innerHTML = (f.link ? `<a href="${f.link}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)) +
-        ' · subpasta INDICADORES';
-      render();
-    } catch (e) {
-      console.error(e);
-      el.querySelector('.art3-grid').innerHTML = `<div class="status critical">Não foi possível carregar as planilhas de indicadores: ${esc(e.message)}</div>`;
-    }
-  })();
+  function mostrarFonte() {
+    const f = D.fonte();
+    el.querySelector('.fonte').innerHTML = (f.link ? `<a href="${f.link}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)) +
+      ' · subpasta INDICADORES' + (st.falhas.length ? ` · <span class="status warning">não lida: ${esc(st.falhas.join(', '))}</span>` : '');
+  }
+  async function carregar() {
+    const r = await D.carregarMeses('indicadores', wb => D.linhas(wb, 'Indicadores_art3'), 'Indicadores_art3');
+    if (!r.arqs.length) throw new Error('nenhuma planilha INDICADORES_AAAA-MM legível na subpasta INDICADORES');
+    // quem estava no último mês passa para o novo último; quem escolheu outro mês continua nele
+    const atual = st.arqs.length && st.i < st.arqs.length - 1 ? r.arqs.findIndex(a => a.mes === st.arqs[st.i].mes) : -1;
+    st.arqs = r.arqs; st.linhas = r.dados; st.falhas = r.falhas;
+    st.i = atual >= 0 ? atual : st.arqs.length - 1;
+    const sel = el.querySelector('#mes-art3');
+    sel.innerHTML = st.arqs.map((a, i) => `<option value="${i}">${D.rotuloMes(a.mes)}</option>`).join('');
+    sel.value = st.i; sel.onchange = () => { st.i = +sel.value; render(); };
+    mostrarFonte(); render();
+  }
+  carregar().catch(e => {
+    console.error(e);
+    el.querySelector('.art3-grid').innerHTML = `<div class="status critical">Não foi possível carregar as planilhas de indicadores: ${esc(e.message)}</div>`;
+  }).finally(() => D.aoMudar('indicadores', carregar, () => { if (st.arqs.length) mostrarFonte(); }));
 })();

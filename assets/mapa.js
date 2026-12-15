@@ -498,6 +498,7 @@ map.once('style.load', async () => {
   // empreendimentos: GeoJSON da subpasta Empreendimentos (Drive ou cópia local) + envios guardados neste navegador
   await carregarEmpreendimentos();
   irParaHash();
+  window.OUSDados.aoMudar('empreendimentos', carregarEmpreendimentos, mostrarFonteEmp);
 
   map.on('moveend', pedirEdificacoes);
   // Nos movimentos programados (fitBounds/flyTo) o MapLibre 4 pode manter a altitude do centro em 0,
@@ -521,18 +522,27 @@ async function carregarExemplos() {
   return lista;
 }
 
+let resumoEmp = '';
+function mostrarFonteEmp() {
+  if (!resumoEmp) return;
+  const f = window.OUSDados.fonte();
+  document.getElementById('fonte-emp').innerHTML = `${esc(f.texto)} · ${resumoEmp}` +
+    (f.link ? ` · <a href="${f.link}" target="_blank" rel="noopener" style="color:var(--accent)">abrir pasta</a>` : '');
+}
 async function carregarEmpreendimentos() {
   const fonteEl = document.getElementById('fonte-emp');
   let lista = [];
   try {
     const cat = await window.OUSDados.catalogo();
-    const arqs = (cat.empreendimentos || []).filter(a => /\.(geo)?json$/i.test(a.nome));
+    // ordem de modificação: com dois arquivos do mesmo processo, vale o mais recente
+    const arqs = (cat.empreendimentos || []).filter(a => /\.(geo)?json$/i.test(a.nome))
+      .sort((a, b) => String(a.modificado).localeCompare(String(b.modificado)) || a.nome.localeCompare(b.nome));
     const res = await Promise.allSettled(arqs.map(async a => ({ ...parseGeoJSON(await window.OUSDados.json(a), a.nome, 'Receptor'), origem: 'drive' })));
     lista = res.filter(r => r.status === 'fulfilled').map(r => r.value);
+    const falhas = arqs.filter((_, i) => res[i].status === 'rejected').map(a => a.nome);
     res.filter(r => r.status === 'rejected').forEach(r => console.warn(r.reason));
-    const f = window.OUSDados.fonte();
-    fonteEl.innerHTML = `${esc(f.texto)} · subpasta Empreendimentos: ${lista.length} GeoJSON` +
-      (f.link ? ` · <a href="${f.link}" target="_blank" rel="noopener" style="color:var(--accent)">abrir pasta</a>` : '');
+    resumoEmp = `subpasta Empreendimentos: ${lista.length} GeoJSON` + (falhas.length ? ` · não lido: ${esc(falhas.join(', '))}` : '');
+    mostrarFonteEmp();
   } catch (e) {
     console.warn(e);
     fonteEl.textContent = 'Não foi possível ler a subpasta Empreendimentos; mostrando os exemplos KML.';
