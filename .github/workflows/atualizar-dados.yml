@@ -32,14 +32,14 @@ jobs:
             git worktree add --detach --no-checkout dados
             cd dados
             git checkout --orphan dados-drive
-            git read-tree --empty
           fi
       - name: Conferir a pasta do Drive
         run: python3 -I ferramentas/listar_drive.py dados/lista_drive.json --copiar
       - name: Gravar o que mudou
         working-directory: dados
         run: |
-          git add -A
+          git read-tree --empty   # só a lista e as cópias entram no ramo
+          git add lista_drive.json arquivos
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -qm "Dados da pasta do Drive"
