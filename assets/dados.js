@@ -34,7 +34,7 @@
   }
 
   // Lista pronta da pasta pública (ferramentas/listar_drive.py), feita pelo robô ou enviada junto com o site.
-  // Ela pode estar alguns minutos atrasada: por isso os arquivos não ficam guardados no navegador (guardar: false).
+  // Ela pode estar alguns dias atrasada: por isso os arquivos não ficam guardados no navegador (guardar: false).
   let listaDe = null, fonteLista = null;
   async function daLista() {
     let erro;

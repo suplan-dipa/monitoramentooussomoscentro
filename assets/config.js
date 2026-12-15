@@ -5,7 +5,7 @@
 //   BENEFICIOS/       BENEFICIOS_AAAA-MM.xlsx (benefícios urbanísticos e fiscais, UR, AGT, AER, Amis)
 // A pasta é pública ("Qualquer pessoa com o link – Leitor"): as opções abaixo estão em PUBLICAR.md, seção 4.
 //   listas  lista de arquivos feita pelo robô do GitHub (.github/workflows/atualizar-dados.yml), que confere a pasta a cada
-//           5 minutos; se ela não responder, vale a que foi junto com o site. As planilhas são lidas ao vivo do Drive e os
+//           5 dias ou quando acionado em Actions; se ela não responder, vale a que foi junto com o site. As planilhas são lidas ao vivo do Drive e os
 //           GeoJSON, da cópia do robô, porque o Google não deixa outros sites listarem a pasta nem baixarem GeoJSON
 //   apiKey  chave da Google Drive API, restrita ao domínio do site: lista e baixa tudo ao vivo, sem o robô
 //   leitor  App da Web criado com ferramentas/leitor_drive.gs: idem, e serve também para pasta privada
