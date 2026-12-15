@@ -1,0 +1,351 @@
+{
+ "verificado_em": "2026-12-15T17:04:28Z",
+ "pastas": {
+  "EMPREENDIMENTOS": [
+   {
+    "id": "16_3W1rJVdGz7Qc1ccr47S26OhAMBpfCw",
+    "name": "OUS-0001-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:02Z",
+    "visto": "Tue, 15 Dec 2026 01:37:02 GMT",
+    "sha256": "3eb7b6ee0b34460af9b44214169ef79441db4f34902747db7bbd0387547d90e0",
+    "copia": "arquivos/16_3W1rJVdGz7Qc1ccr47S26OhAMBpfCw"
+   },
+   {
+    "id": "1xxnnIV2E1fyP3plcEOmRNH4xDYbl-nAN",
+    "name": "OUS-0002-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:28Z",
+    "visto": "Tue, 15 Dec 2026 01:37:28 GMT",
+    "sha256": "4b8b9e11df085647e724339f4448775d67a7235d636eff8cf350ae49fdf144a2",
+    "copia": "arquivos/1xxnnIV2E1fyP3plcEOmRNH4xDYbl-nAN"
+   },
+   {
+    "id": "1GgEhJOEi0NAHTWqjbQu_yzD-t8WxRBFP",
+    "name": "OUS-0003-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:32Z",
+    "visto": "Tue, 15 Dec 2026 01:37:32 GMT",
+    "sha256": "358faddad8e7a7fb78f39bf7ee06b92e4aad3afd51bfec298239e6c57ce733c0",
+    "copia": "arquivos/1GgEhJOEi0NAHTWqjbQu_yzD-t8WxRBFP"
+   },
+   {
+    "id": "1fhiaehMJYmHYSLkv6y5-N-kMwpExUei9",
+    "name": "OUS-0004-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:37Z",
+    "visto": "Tue, 15 Dec 2026 01:37:37 GMT",
+    "sha256": "a2f81982bd6014a48e0de2732b1b6cbb5a1cf15d122e62f8a4953d75495750e8",
+    "copia": "arquivos/1fhiaehMJYmHYSLkv6y5-N-kMwpExUei9"
+   },
+   {
+    "id": "1XrbeAaBvR0r_48UlF5Xd3asJuH6cusDt",
+    "name": "OUS-0005-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:42Z",
+    "visto": "Tue, 15 Dec 2026 01:37:42 GMT",
+    "sha256": "61a322b7a74d7c48a0a2d5392d0e0370c39bb35d5641f858c9ba2f87c290dacf",
+    "copia": "arquivos/1XrbeAaBvR0r_48UlF5Xd3asJuH6cusDt"
+   },
+   {
+    "id": "1QQUb5mfxhCeaz7FMuvCYhHsmpB_c4q3d",
+    "name": "OUS-0006-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:47Z",
+    "visto": "Tue, 15 Dec 2026 01:37:47 GMT",
+    "sha256": "0434987325a25de114d83bf611e5861a837fab6562c8461bd91455468783d207",
+    "copia": "arquivos/1QQUb5mfxhCeaz7FMuvCYhHsmpB_c4q3d"
+   },
+   {
+    "id": "182frHNNL3Tlvd1HqhGFqgZQecwaFmqnE",
+    "name": "OUS-0007-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:52Z",
+    "visto": "Tue, 15 Dec 2026 01:37:52 GMT",
+    "sha256": "5cf93661c9a07cd64e31da5320e079ed853c83ba40440fd5af9cdfdc55c039bd",
+    "copia": "arquivos/182frHNNL3Tlvd1HqhGFqgZQecwaFmqnE"
+   },
+   {
+    "id": "1IVn6j1PuuJhNlay8HrNOjduTiuNuSUEE",
+    "name": "OUS-0008-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:37:56Z",
+    "visto": "Tue, 15 Dec 2026 01:37:56 GMT",
+    "sha256": "389221259dcafe533e7b832203fc02fc09f0c3a69fdb6a5e55f9f6e7d80afc25",
+    "copia": "arquivos/1IVn6j1PuuJhNlay8HrNOjduTiuNuSUEE"
+   },
+   {
+    "id": "1CrnkLbAupGMkIYInZJ2e1YY-me-vbGOD",
+    "name": "OUS-0009-2027.geojson",
+    "mimeType": "application/geo+json",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T01:38:00Z",
+    "visto": "Tue, 15 Dec 2026 01:38:00 GMT",
+    "sha256": "00cbdb6b878d45a4db4b59bf8976705b75fe4cf8873f3cec4811ad3488607027",
+    "copia": "arquivos/1CrnkLbAupGMkIYInZJ2e1YY-me-vbGOD"
+   }
+  ],
+  "INDICADORES": [
+   {
+    "id": "1NBBLXSzRdEqE6MP0aZk5WkBoyhmVPPxL",
+    "name": "INDICADORES_2027-01.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:05Z",
+    "visto": "Tue, 15 Dec 2026 16:43:05 GMT",
+    "sha256": "faa3ce59e9153dbc5e5a137618c81eec449bdefbf46aa34f34fc5a1cc36893c9",
+    "copia": "arquivos/1NBBLXSzRdEqE6MP0aZk5WkBoyhmVPPxL"
+   },
+   {
+    "id": "1hVQ-P0V64XX3_Yzh_EY4MsKhw7vmoEIg",
+    "name": "INDICADORES_2027-02.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:05Z",
+    "visto": "Tue, 15 Dec 2026 16:43:05 GMT",
+    "sha256": "13a6afb452c179c93f830b8af69bd5e65bb40f246da5d4e3aec85c02cc7b9abc",
+    "copia": "arquivos/1hVQ-P0V64XX3_Yzh_EY4MsKhw7vmoEIg"
+   },
+   {
+    "id": "1jG5vNoy6ETtRbwBzhxOUOcaEgThVZZxy",
+    "name": "INDICADORES_2027-03.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:06Z",
+    "visto": "Tue, 15 Dec 2026 16:43:06 GMT",
+    "sha256": "a7d9c6712793bbb24c6538e3527ca835b96c07b6ee34050f66f177103ed766a4",
+    "copia": "arquivos/1jG5vNoy6ETtRbwBzhxOUOcaEgThVZZxy"
+   },
+   {
+    "id": "19cnzQn5zQAwt4PklqrdHee-w6M-iR9Po",
+    "name": "INDICADORES_2027-04.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:05Z",
+    "visto": "Tue, 15 Dec 2026 16:43:05 GMT",
+    "sha256": "81e82666799d566a5ea2c8d1bd794b2f43926f8383094bdefa42839536364936",
+    "copia": "arquivos/19cnzQn5zQAwt4PklqrdHee-w6M-iR9Po"
+   },
+   {
+    "id": "1yNRH8VElJKwsYwUqkGA3Thow2HV6zRUq",
+    "name": "INDICADORES_2027-05.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:05Z",
+    "visto": "Tue, 15 Dec 2026 16:43:05 GMT",
+    "sha256": "19335030ba4d994a2e91d95ff3fd15ec54122dfcf3c581357ac252ca1da09c26",
+    "copia": "arquivos/1yNRH8VElJKwsYwUqkGA3Thow2HV6zRUq"
+   },
+   {
+    "id": "1Ml89sUk289ZNx3iZ3l17H1bdP7blD3bj",
+    "name": "INDICADORES_2027-06.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:05Z",
+    "visto": "Tue, 15 Dec 2026 16:43:05 GMT",
+    "sha256": "b2a72eb567f10de8b64ae39476a2840db9d5e784f475db41a987a9e573849ed1",
+    "copia": "arquivos/1Ml89sUk289ZNx3iZ3l17H1bdP7blD3bj"
+   },
+   {
+    "id": "1kE3oyY6W6hW4V_V5qc_ebPe7ZJoTe0uh",
+    "name": "INDICADORES_2027-07.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:10Z",
+    "visto": "Tue, 15 Dec 2026 16:43:10 GMT",
+    "sha256": "d3c2c5a5a203dbfbfaf4576694912b26144bf99babfce4307dc4e83f8ec1fce4",
+    "copia": "arquivos/1kE3oyY6W6hW4V_V5qc_ebPe7ZJoTe0uh"
+   },
+   {
+    "id": "11awk_aaOShUdDE9TQzr03iahHtGkZH05",
+    "name": "INDICADORES_2027-08.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:08Z",
+    "visto": "Tue, 15 Dec 2026 16:43:08 GMT",
+    "sha256": "2232ca23d975f848db7423f11bd8f31a74c8d52ef089e3b634508eb884d1c955",
+    "copia": "arquivos/11awk_aaOShUdDE9TQzr03iahHtGkZH05"
+   },
+   {
+    "id": "1C8NrH_E7RBSeowg6Xuo3Wxuwr3KdNWbj",
+    "name": "INDICADORES_2027-09.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:07Z",
+    "visto": "Tue, 15 Dec 2026 16:43:07 GMT",
+    "sha256": "f7a1b33287f89f39ae809533cc227916e2a763a048d10da25c788b82823904fe",
+    "copia": "arquivos/1C8NrH_E7RBSeowg6Xuo3Wxuwr3KdNWbj"
+   },
+   {
+    "id": "197Jf7QLkvngMsKn2131QLhJvN7UX_wmE",
+    "name": "INDICADORES_2027-10.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:07Z",
+    "visto": "Tue, 15 Dec 2026 16:43:07 GMT",
+    "sha256": "c0a47193da7d3f7921c163c2ad2e24b8271cb0c082be6e9b96dcabadb8747219",
+    "copia": "arquivos/197Jf7QLkvngMsKn2131QLhJvN7UX_wmE"
+   },
+   {
+    "id": "11HRnPFAXIkq2pWRkbDlIUntDjkYjRW9R",
+    "name": "INDICADORES_2027-11.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:08Z",
+    "visto": "Tue, 15 Dec 2026 16:43:08 GMT",
+    "sha256": "6cdb3a7c30239669e3f45f9f82903a77f4e70f6e9ebf04ea127781303a2d1084",
+    "copia": "arquivos/11HRnPFAXIkq2pWRkbDlIUntDjkYjRW9R"
+   },
+   {
+    "id": "1rPWUrjR2F6Qmdw-DYLigqF3OfI-JHXpm",
+    "name": "INDICADORES_2027-12.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:08Z",
+    "visto": "Tue, 15 Dec 2026 16:43:08 GMT",
+    "sha256": "355d268b0a5b067e64d8e7bdeef1101392ff068114e43d95a939679ae5845d25",
+    "copia": "arquivos/1rPWUrjR2F6Qmdw-DYLigqF3OfI-JHXpm"
+   },
+   {
+    "id": "16lIT8Kt_jNLNG_A6ympHLfXRHzf4-Cru",
+    "name": "INDICADORES_2028-01.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "6:58 am",
+    "modifiedTime": "2026-12-15T16:42:08Z",
+    "visto": "Tue, 15 Dec 2026 16:42:08 GMT",
+    "sha256": "355d268b0a5b067e64d8e7bdeef1101392ff068114e43d95a939679ae5845d25",
+    "copia": "arquivos/16lIT8Kt_jNLNG_A6ympHLfXRHzf4-Cru"
+   }
+  ],
+  "BENEFICIOS": [
+   {
+    "id": "18VGWeyjNPSmVkQRfp5vOFtPv9zyuOr4m",
+    "name": "BENEFICIOS_2027-01.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:12Z",
+    "visto": "Tue, 15 Dec 2026 16:43:12 GMT",
+    "sha256": "167b54155090d5a3e280a0e09596f3bf5b3fcdf8198d8a5a35649a81e47835dd",
+    "copia": "arquivos/18VGWeyjNPSmVkQRfp5vOFtPv9zyuOr4m"
+   },
+   {
+    "id": "1cFYe2fZgEgDeyV8PTfpkV0mpXZ_jocS2",
+    "name": "BENEFICIOS_2027-02.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:12Z",
+    "visto": "Tue, 15 Dec 2026 16:43:12 GMT",
+    "sha256": "c21844837177a20f4a64ded095fc35267bc9cc9ab8f4f20a44e917d2852a7995",
+    "copia": "arquivos/1cFYe2fZgEgDeyV8PTfpkV0mpXZ_jocS2"
+   },
+   {
+    "id": "1TmiJwsN8hHDZApIwy-bRYrEurwfU8zwQ",
+    "name": "BENEFICIOS_2027-03.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:13Z",
+    "visto": "Tue, 15 Dec 2026 16:43:13 GMT",
+    "sha256": "350241d37df287da973145c0c12d8e337fd113d82c197f936833914adac92fc2",
+    "copia": "arquivos/1TmiJwsN8hHDZApIwy-bRYrEurwfU8zwQ"
+   },
+   {
+    "id": "1y28VGBxCk00s_5RfXJN1XyHTXgQ7KhKH",
+    "name": "BENEFICIOS_2027-04.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:13Z",
+    "visto": "Tue, 15 Dec 2026 16:43:13 GMT",
+    "sha256": "25a22b89a417d8f14323d4c5fd4774ce9ae9ed0f121884002ebaebf08102b1c2",
+    "copia": "arquivos/1y28VGBxCk00s_5RfXJN1XyHTXgQ7KhKH"
+   },
+   {
+    "id": "1r9NauvSXE1oEKZB2HekYWLF_lU_DreY7",
+    "name": "BENEFICIOS_2027-05.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:13Z",
+    "visto": "Tue, 15 Dec 2026 16:43:13 GMT",
+    "sha256": "c90f0f2d071bc1790848732fa6170badd58f206beb09b15b0d3102e4c9b240f2",
+    "copia": "arquivos/1r9NauvSXE1oEKZB2HekYWLF_lU_DreY7"
+   },
+   {
+    "id": "1MXH3VPfOD4xt__lgzig2_ewDUx0FSneg",
+    "name": "BENEFICIOS_2027-06.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:13Z",
+    "visto": "Tue, 15 Dec 2026 16:43:13 GMT",
+    "sha256": "79f9d18c477ef8cab15e9ab7ca63682ad7979086d32c955aaf475f9da46703cb",
+    "copia": "arquivos/1MXH3VPfOD4xt__lgzig2_ewDUx0FSneg"
+   },
+   {
+    "id": "1HTN3q5KkzRwszE9zOIIcCBUNml5sxo7O",
+    "name": "BENEFICIOS_2027-07.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:15Z",
+    "visto": "Tue, 15 Dec 2026 16:43:15 GMT",
+    "sha256": "fb8746604ba7dc3d0e8ff1fbc05b5a4a7ac02025cb10e8614b72489c15e3b836",
+    "copia": "arquivos/1HTN3q5KkzRwszE9zOIIcCBUNml5sxo7O"
+   },
+   {
+    "id": "13lzqG8X88-ysazd1ffOe1ZWAAJkyNU-T",
+    "name": "BENEFICIOS_2027-08.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:17Z",
+    "visto": "Tue, 15 Dec 2026 16:43:17 GMT",
+    "sha256": "ea6917a27fd475ac93091dc68f4aed97a0e2da88a8fc3a1b820c7a84eeeba9ee",
+    "copia": "arquivos/13lzqG8X88-ysazd1ffOe1ZWAAJkyNU-T"
+   },
+   {
+    "id": "1OcY2Opg0HwC5liWHVHA-ch0whZHhQ6uw",
+    "name": "BENEFICIOS_2027-09.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:15Z",
+    "visto": "Tue, 15 Dec 2026 16:43:15 GMT",
+    "sha256": "6bd16e2ca478dd6385ad63e4a6915bb8fb6cffb12aef632d5d6ae38508e0eaf2",
+    "copia": "arquivos/1OcY2Opg0HwC5liWHVHA-ch0whZHhQ6uw"
+   },
+   {
+    "id": "1UgnlRGLxPq7_p1V1CWpxGOd3hilYdKVQ",
+    "name": "BENEFICIOS_2027-10.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:16Z",
+    "visto": "Tue, 15 Dec 2026 16:43:16 GMT",
+    "sha256": "7e988efaf6d5ee37fd27176d73a7140ed268cd0f173b413548fe20f95d75d4b8",
+    "copia": "arquivos/1UgnlRGLxPq7_p1V1CWpxGOd3hilYdKVQ"
+   },
+   {
+    "id": "1k2BIMO00EDm3zigVwseD_tknR8ZsT_sR",
+    "name": "BENEFICIOS_2027-11.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:15Z",
+    "visto": "Tue, 15 Dec 2026 16:43:15 GMT",
+    "sha256": "3e15ab9be03e74b094c103cbd1372c87bd9887434b5e26d3e3bfea880bec3680",
+    "copia": "arquivos/1k2BIMO00EDm3zigVwseD_tknR8ZsT_sR"
+   },
+   {
+    "id": "1mCNTfnTKBh3Srz9Ruiq7KZzGFq1PEdBU",
+    "name": "BENEFICIOS_2027-12.xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "data": "Dec 14",
+    "modifiedTime": "2026-12-15T16:43:17Z",
+    "visto": "Tue, 15 Dec 2026 16:43:17 GMT",
+    "sha256": "4fcab4ee8d8156a80600ef761ad8ddd43cf5754f5764d8f30a21f13ad3f0039e",
+    "copia": "arquivos/1mCNTfnTKBh3Srz9Ruiq7KZzGFq1PEdBU"
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Monitoramento mensal dos benefícios urbanísticos e fiscais da OUS Somos Centro: AGT, AER, UR, Amis, ODC e isenções — protótipo com dados fictícios.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<title>Benefícios · OUS Somos Centro</title>
+<link rel="stylesheet" href="assets/style.css?v=fb3e0445">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <b>Monitoramento · OUS Somos Centro</b>
+    <span>Benefícios urbanísticos e fiscais · Lei nº 12.151/2026 e minuta do decreto</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">Indicadores</a>
+    <a href="beneficios.html" class="active">Benefícios</a>
+    <a href="mapa.html">Mapa 3D</a>
+  </nav>
+</header>
+<div class="mock-banner">Protótipo: todos os valores desta página são <b>fictícios</b>. Planilhas mensais da subpasta <b>Benefícios</b> da pasta de dados do monitoramento (BENEFICIOS_AAAA-MM.xlsx).</div>
+
+<main class="wrap">
+  <section class="toolbar">
+    <label>Mês de referência
+      <select id="mes"></select>
+    </label>
+    <label>Valores
+      <span class="seg" id="modo">
+        <button data-m="acc" class="on">Acumulado</button>
+        <button data-m="mes">No mês</button>
+      </span>
+    </label>
+    <div class="spacer"></div>
+    <div class="summary"><span class="pill" id="fonte">Carregando…</span><a class="pill" id="arquivo" target="_blank" rel="noopener"></a></div>
+  </section>
+
+  <h2 class="sec">Unidade de Regeneração (UR) e transferência de potencial construtivo</h2>
+  <p class="sec-sub">Lei nº 12.151/2026, arts. 3º e 17 e Anexo IV · AGT = (AL − AAp) × FR · UR = AGT × ITBI<sub>ger</sub>/1000 · AER = UR ÷ (ITBI<sub>rec</sub>/1000)</p>
+  <section class="kpi-grid" id="kpi-ur"></section>
+  <section class="duo">
+    <div class="card"><div class="card-head"><h3>Evolução da área gerada e transferida (acumulado, m²)</h3></div>
+      <div class="chart-box tall"><canvas id="ch-agt"></canvas></div>
+      <div class="card-foot"><span>AGT disponibilizada: 25% no alvará, 25% no início de obra, 50% na baixa (art. 17, § 4º)</span></div></div>
+    <div class="card"><div class="card-head"><h3>Monitoramento da UR (decreto, art. 4º)</h3></div>
+      <div id="art4"></div></div>
+  </section>
+  <details class="table-view" open><summary>Rastreabilidade das URs por empreendimento gerador</summary><div class="tbl-scroll"><table class="data" id="tb-ger"></table></div></details>
+  <details class="table-view"><summary>Transferências e vinculações de UR</summary><div class="tbl-scroll"><table class="data" id="tb-tr"></table></div></details>
+  <details class="table-view"><summary>Empreendimentos receptores – área equivalente recebida</summary><div class="tbl-scroll"><table class="data" id="tb-rec"></table></div></details>
+
+  <h2 class="sec">Benefícios urbanísticos</h2>
+  <p class="sec-sub">Isenção parcial de ODC (art. 14, II e Anexo V), AFP e fachada ativa (Anexo III), parâmetros do Anexo II (art. 15), dispensa de ônus (art. 27) e Amis (art. 6º)</p>
+  <section class="kpi-grid" id="kpi-urb"></section>
+  <details class="table-view" open><summary>Benefícios urbanísticos por empreendimento</summary><div class="tbl-scroll"><table class="data" id="tb-urb"></table></div></details>
+  <details class="table-view"><summary>Aporte para Moradia de Interesse Social (Amis)</summary><div class="tbl-scroll"><table class="data" id="tb-amis"></table></div></details>
+
+  <h2 class="sec">Benefícios fiscais</h2>
+  <p class="sec-sub">Isenções de IPTU (arts. 22 e 24), remissão de IPTU (art. 23), isenção de ITBI (art. 25) e de taxas (art. 26)</p>
+  <section class="kpi-grid" id="kpi-fis"></section>
+  <section class="duo">
+    <div class="card"><div class="card-head"><h3>Benefícios fiscais concedidos por mês (R$)</h3></div>
+      <div class="chart-box tall"><canvas id="ch-fis"></canvas></div></div>
+    <div class="card"><div class="card-head"><h3>Recursos ao Fundo da OUS-SC (acumulado, R$)</h3></div>
+      <div class="chart-box tall"><canvas id="ch-fundo"></canvas></div>
+      <div class="card-foot"><span>Recolhimento de 15% × UR × R$ 250 na vinculação (art. 3º, §§ 4º e 5º) e Amis</span></div></div>
+  </section>
+  <details class="table-view" open><summary>Benefícios fiscais por empreendimento</summary><div class="tbl-scroll"><table class="data" id="tb-fis"></table></div></details>
+
+  <p class="note">Leitura: "Acumulado" soma desde a vigência da lei (07/01/2027); "No mês" mostra o que foi concedido ou registrado no mês. A AGT transferida é a parte da área gerada transferível que já virou área equivalente (AER) num receptor, com a UR vinculada no início de obra. Os valores de IPTU, ITBI, taxas e ODC são estimativas fictícias. Para atualizar, inclua na subpasta Benefícios a planilha do mês com as mesmas abas e colunas; o processo de cada empreendimento leva ao Mapa 3D.</p>
+</main>
+
+<script src="assets/config.js?v=2417ec4a"></script>
+<script src="assets/dados.js?v=442c3441"></script>
+<script src="assets/beneficios.js?v=d405672d"></script>
+</body>
+</html>

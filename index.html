@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Indicadores e metas do art. 3º da minuta do decreto da Operação Urbana Simplificada Somos Centro (Lei nº 12.151/2026), Belo Horizonte.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<title>Monitoramento OUS Somos Centro</title>
+<link rel="stylesheet" href="assets/style.css?v=fb3e0445">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <b>Monitoramento · OUS Somos Centro</b>
+    <span>Lei nº 12.151/2026 · art. 1º, § 8º · protótipo SMPU/SUPLAN</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html" class="active">Indicadores</a>
+    <a href="beneficios.html">Benefícios</a>
+    <a href="mapa.html">Mapa 3D</a>
+  </nav>
+</header>
+<div class="mock-banner">Protótipo: a linha de base (dez/2026) é a informada para o monitoramento; os valores mensais a partir de jan/2027 são <b>fictícios</b> e servem só para ver como os resultados seriam apresentados.</div>
+
+<main class="wrap">
+  <section class="art3" id="art3">
+    <section class="toolbar">
+      <div><h2 class="sec">Indicadores e metas do monitoramento (minuta do decreto, art. 3º)</h2>
+        <p class="sec-sub" style="margin:0">Planilhas mensais INDICADORES_AAAA-MM.xlsx · linha de base dez/2026 · metas para a vigência da OUS-SC</p></div>
+      <label>Mês de referência <select id="mes-art3"></select></label>
+      <div class="spacer"></div>
+      <div class="summary"><span class="pill fonte">Carregando…</span></div>
+    </section>
+    <div class="art3-grid"></div>
+
+    <details class="table-view" open>
+      <summary>Tabela: linha de base, posição no mês e metas</summary>
+      <div class="tbl-scroll"><table class="data" id="tb-art3"></table></div>
+    </details>
+  </section>
+
+  <p class="note">Leitura: a <b>linha de base</b> é a posição em dez/2026, antes da vigência da Lei nº 12.151/2026 (07/01/2027).
+    Para indicadores de <b>fluxo</b> (I, II, IV, VII, IX) a posição é o acumulado desde a vigência; para os de <b>nível</b>
+    (III, V, VI, VIII) é a situação no fim do mês. "No mês" é a variação em relação ao mês anterior; "desde a linha de base", em relação a dez/2026.
+    A barra mostra a posição frente à meta mínima e máxima do art. 3º (VI: superior a 0,65; VIII: 100% até 2046).</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="assets/config.js?v=2417ec4a"></script>
+<script src="assets/dados.js?v=442c3441"></script>
+<script src="assets/metas_art3.js?v=2680a2ca"></script>
+</body>
+</html>
