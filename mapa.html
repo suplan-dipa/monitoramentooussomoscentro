@@ -20,6 +20,7 @@
   </div>
   <nav class="nav">
     <a href="index.html">Indicadores</a>
+    <a href="beneficios.html">Benefícios</a>
     <a href="mapa.html" class="active">Mapa 3D</a>
   </nav>
 </header>
@@ -30,10 +31,13 @@
       <h4>Licenciados pela OUS</h4>
       <div class="totals">
         <div class="kpi"><div class="lbl">Empreendimentos</div><div class="val" id="t-n">0</div></div>
-        <div class="kpi"><div class="lbl">Unidades</div><div class="val" id="t-u">0</div></div>
-        <div class="kpi"><div class="lbl">Área construída</div><div class="val" id="t-a">0</div></div>
-        <div class="kpi"><div class="lbl">Receptor / Gerador</div><div class="val" id="t-rg">0 / 0</div></div>
+        <div class="kpi"><div class="lbl">Unidades res. / não res.</div><div class="val" id="t-u">0</div></div>
+        <div class="kpi"><div class="lbl">Área total edificada</div><div class="val" id="t-a">0</div></div>
+        <div class="kpi"><div class="lbl">Gerador / Receptor / Incent.</div><div class="val" id="t-rg">0 / 0</div></div>
+        <div class="kpi"><div class="lbl">AGT</div><div class="val" id="t-agt">0</div></div>
+        <div class="kpi"><div class="lbl">AER recebida</div><div class="val" id="t-aer">0</div></div>
       </div>
+      <div id="fonte-emp" style="font-size:11.5px;color:var(--text-muted);margin-top:6px">Carregando a subpasta Empreendimentos…</div>
     </section>
 
     <section>
@@ -43,13 +47,13 @@
         <select id="tipo-up"><option>Receptor</option><option>Gerador</option></select>
       </div>
       <label class="drop" id="drop">
-        <input type="file" id="file" accept=".zip,.kml,.kmz" multiple hidden>
-        Arraste ou clique para enviar <b>.zip</b>, <b>.kml</b> ou <b>.kmz</b><br>
-        <span style="font-size:11.5px">no formato do <code>envelopes.zip</code> (lote + envelope 3D por pavimento)</span>
+        <input type="file" id="file" accept=".zip,.kml,.kmz,.geojson,.json" multiple hidden>
+        Arraste ou clique para enviar <b>.geojson</b>, <b>.zip</b>, <b>.kml</b> ou <b>.kmz</b><br>
+        <span style="font-size:11.5px">GeoJSON no formato da subpasta Empreendimentos ou KML do <code>envelopes.zip</code>; para todos verem, salve o GeoJSON na subpasta Empreendimentos do Drive</span>
       </label>
       <div class="row" style="justify-content:space-between">
         <span id="up-msg" style="font-size:12px;color:var(--text-muted)"></span>
-        <button class="btn small" id="reset">Restaurar exemplos</button>
+        <button class="btn small" id="reset">Descartar envios</button>
       </div>
     </section>
 
@@ -61,6 +65,8 @@
     <section>
       <h4>Camadas</h4>
       <div class="row"><input type="checkbox" id="ly-lic" checked><span class="swatch" style="background:#d7191c"></span><label for="ly-lic">Licenciados OUS (3D)</label></div>
+      <div class="row" style="padding-left:24px;font-size:12px;gap:10px"><span class="swatch" style="background:#8f0f12"></span>Gerador
+        <span class="swatch" style="background:#d7191c"></span>Receptor <span class="swatch" style="background:#f28e2b"></span>Incentivado</div>
       <div class="row"><input type="checkbox" id="ly-ed" checked><span class="swatch" style="background:#a3a3a3"></span><label for="ly-ed">Edificações existentes (3D)</label></div>
       <div class="row"><input type="checkbox" id="ly-hip" checked><span class="swatch" style="background:linear-gradient(90deg,#3a9a4f,#e9d27a,#b5651d)"></span><label for="ly-hip">Hipsometria</label>
         <select id="hip-fonte" style="margin-left:auto;font-size:12px"><option value="hip">WMS BHGEO</option><option value="hip2">Realçada (MDT)</option></select></div>
@@ -80,6 +86,8 @@
   <div id="map"><div class="status-line" id="status">Carregando…</div></div>
 </div>
 
+<script src="assets/config.js"></script>
+<script src="assets/dados.js"></script>
 <script src="assets/mapa.js"></script>
 <script type="module" src="assets/observador.js"></script>
 </body>

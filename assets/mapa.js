@@ -2,14 +2,17 @@
 const WMS = 'https://bhmap.pbh.gov.br/v2/api/idebhgeo/wms';
 const WFS = 'https://bhmap.pbh.gov.br/v2/api/idebhgeo/wfs';
 const wmsTiles = layer => [`${WMS}?service=WMS&version=1.3.0&request=GetMap&layers=${layer}&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true`];
-const STORE_KEY = 'ous_licenciados_v1';
-const EXEMPLOS = [
+// os empreendimentos vêm dos GeoJSON da subpasta Empreendimentos (assets/dados.js); só os envios do usuário ficam no navegador
+const STORE_KEY = 'ous_envios_v2';
+const EXEMPLOS = [ // usados só se a subpasta Empreendimentos não puder ser lida
   { url: 'data/envelopes_exemplo/envelope_CUIS_NO002.kml', tipo: 'Receptor' },
   { url: 'data/envelopes_exemplo/envelope_CUIS_NO003.kml', tipo: 'Gerador' },
 ];
 // abaixo do zoom 14,5 só os recortes da OUS são buscados, então dá para carregar já na vista ampla
 const MIN_ZOOM_ED = 11.5, TILE_Z = 15, MAX_TILES = 48;
-const ED_COLOR = '#a3a3a3', LIC_COLOR = '#d7191c', LIC_COLOR_G = '#8f0f12';
+const ED_COLOR = '#a3a3a3', LIC_COLOR = '#d7191c', LIC_COLOR_G = '#8f0f12', LIC_COLOR_I = '#f28e2b';
+const corTipo = ['match', ['get', 'tipo'], 'Gerador', LIC_COLOR_G, 'Incentivado', LIC_COLOR_I, LIC_COLOR];
+const classeTipo = t => t === 'Gerador' ? 'gerador' : t === 'Incentivado' ? 'incentivado' : '';
 
 const statusEl = document.getElementById('status');
 const setStatus = t => { statusEl.textContent = t; statusEl.style.display = t ? '' : 'none'; };
@@ -263,21 +266,39 @@ function parseKML(texto, nomeArq, tipoPadrao) {
   };
 }
 
+// GeoJSON da subpasta Empreendimentos: feição "lote" com os atributos do empreendimento + uma feição por pavimento (base_m/topo_m)
+function parseGeoJSON(fc, nomeArq, tipoPadrao) {
+  const feats = (fc.type === 'FeatureCollection' ? fc.features : [fc]).filter(f => f && f.geometry);
+  const anel = g => g.type === 'Polygon' ? g.coordinates[0] : g.type === 'MultiPolygon' ? g.coordinates[0][0] : null;
+  const fl = feats.find(f => f.properties?.elemento === 'lote') || feats.find(f => f.properties?.processo) || feats[0];
+  if (!fl || !anel(fl.geometry)) throw new Error('Sem polígono de lote em ' + nomeArq);
+  const props = { ...fl.properties };
+  const pavs = feats.filter(f => f !== fl && f.properties?.elemento !== 'lote' && anel(f.geometry)).map(f => ({
+    coords: anel2d(anel(f.geometry)), base: +f.properties.base_m || 0, topo: +f.properties.topo_m || 3, pav: f.properties.pavimento, torre: f.properties.torre,
+  }));
+  if (!pavs.length) pavs.push({ coords: anel2d(anel(fl.geometry)), base: 0, topo: +props.altura_m || (+props.pavimentos || 1) * 3 });
+  const tipoArq = String(props.tipo_ous || props.tipo || '');
+  const tipo = /gera/i.test(tipoArq) ? 'Gerador' : /recep/i.test(tipoArq) ? 'Receptor' : /incent/i.test(tipoArq) ? 'Incentivado' : tipoPadrao;
+  const id = props.processo || props.projeto || fc.name || nomeArq;
+  return { id, nome: props.nome || props.projeto || id, arquivo: nomeArq, tipo, props, lote: anel2d(anel(fl.geometry)), pavs };
+}
+
 async function lerArquivo(file, tipoPadrao) {
   const nome = file.name || 'arquivo';
-  if (/\.kml$/i.test(nome)) return [parseKML(await file.text(), nome, tipoPadrao)];
+  if (/\.(geo)?json$/i.test(nome)) return [{ ...parseGeoJSON(JSON.parse(await file.text()), nome, tipoPadrao), origem: 'envio' }];
+  if (/\.kml$/i.test(nome)) return [{ ...parseKML(await file.text(), nome, tipoPadrao), origem: 'envio' }];
   const zip = await JSZip.loadAsync(file);
   const out = [];
   for (const [p, ent] of Object.entries(zip.files)) {
     if (ent.dir || !/\.kml$/i.test(p)) continue;
-    out.push(parseKML(await ent.async('string'), p.split('/').pop(), tipoPadrao));
+    out.push({ ...parseKML(await ent.async('string'), p.split('/').pop(), tipoPadrao), origem: 'envio' });
   }
   if (!out.length) throw new Error('Nenhum .kml dentro de ' + nome);
   return out;
 }
 
 function salvar() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(projetos)); } catch (e) { /* armazenamento indisponível */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(projetos.filter(p => p.origem === 'envio'))); } catch (e) { /* armazenamento indisponível */ }
 }
 function adicionarProjetos(lista) {
   for (const p of lista) {
@@ -298,27 +319,53 @@ function desenharLicenciados() {
   map.getSource('lic-lote')?.setData({ type: 'FeatureCollection', features: lotes });
   // painel
   const tot = projetos.reduce((a, p) => {
-    a.u += +p.props.unidades || 0; a.a += +p.props.area_construida_m2 || 0;
-    a[p.tipo === 'Gerador' ? 'g' : 'r']++; return a;
-  }, { u: 0, a: 0, r: 0, g: 0 });
+    const d = p.props;
+    a.u += +(d.unidades_residenciais ?? d.unidades) || 0; a.unr += +d.unidades_nao_residenciais || 0;
+    a.a += +(d.area_total_edificada_m2 ?? d.area_construida_m2) || 0;
+    a.agt += +d.area_gerada_transferivel_m2 || 0;
+    if (p.tipo === 'Receptor') a.aer += +d.area_equivalente_receptor_m2 || 0;
+    a[p.tipo === 'Gerador' ? 'g' : p.tipo === 'Incentivado' ? 'i' : 'r']++; return a;
+  }, { u: 0, unr: 0, a: 0, agt: 0, aer: 0, r: 0, g: 0, i: 0 });
   document.getElementById('t-n').textContent = projetos.length;
-  document.getElementById('t-u').textContent = fmt(tot.u);
+  document.getElementById('t-u').textContent = `${fmt(tot.u)} / ${fmt(tot.unr)}`;
   document.getElementById('t-a').innerHTML = fmt(tot.a) + ' <small>m²</small>';
-  document.getElementById('t-rg').textContent = `${tot.r} / ${tot.g}`;
+  document.getElementById('t-rg').textContent = `${tot.g} / ${tot.r} / ${tot.i}`;
+  document.getElementById('t-agt').innerHTML = fmt(tot.agt) + ' <small>m²</small>';
+  document.getElementById('t-aer').innerHTML = fmt(tot.aer) + ' <small>m²</small>';
   const el = document.getElementById('lic-list');
-  el.innerHTML = projetos.length ? projetos.map((p, i) => `
-    <div class="lic-item" data-i="${i}">
-      <div><div class="t">${esc(p.nome)} <span class="badge ${p.tipo === 'Gerador' ? 'gerador' : ''}">${p.tipo}</span></div>
-      <div class="s">${fmt(p.props.area_construida_m2)} m² · ${fmt(p.props.pavimentos)} pav. · ${fmt(p.props.unidades)} UH · ${esc(p.props.cenario || '')}</div></div>
-      <button class="x" title="Remover" data-del="${i}">×</button>
-    </div>`).join('') : '<div style="font-size:12.5px;color:var(--text-muted)">Nenhum empreendimento carregado.</div>';
+  el.innerHTML = projetos.length ? projetos.map((p, i) => {
+    const d = p.props;
+    return `<div class="lic-item" data-i="${i}">
+      <div><div class="t">${esc(d.processo ? d.processo + ' · ' : '')}${esc(p.nome)} <span class="badge ${classeTipo(p.tipo)}">${p.tipo}</span>${p.origem === 'envio' ? ' <span class="badge envio">envio</span>' : ''}</div>
+      <div class="s">${fmt(d.area_total_edificada_m2 ?? d.area_construida_m2)} m² · ${fmt(d.pavimentos)} pav. · ${fmt(d.unidades_residenciais ?? d.unidades)} UH · ${esc(d.enquadramento || d.cenario || '')}</div></div>
+      ${p.origem === 'envio' ? `<button class="x" title="Remover este envio" data-del="${i}">×</button>` : ''}
+    </div>`;
+  }).join('') : '<div style="font-size:12.5px;color:var(--text-muted)">Nenhum empreendimento carregado.</div>';
 }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function popupProjeto(i, lngLat) {
   const p = projetos[i], d = p.props;
-  const linhas = [
-    ['Tipo', `<span class="badge ${p.tipo === 'Gerador' ? 'gerador' : ''}">${p.tipo}</span>`],
+  const m2 = v => v == null || v === '' ? '—' : fmt(v, 2) + ' m²';
+  const novo = d.processo != null;   // GeoJSON da subpasta Empreendimentos
+  const linhas = novo ? [
+    ['Processo', `<b>${esc(d.processo)}</b>`],
+    ['Tipo', `<span class="badge ${classeTipo(p.tipo)}">${p.tipo}</span>`],
+    ['Enquadramento', esc(d.enquadramento || '—')],
+    ['Subárea / zona', esc([d.subarea, d.zona].filter(Boolean).join(' · ') || '—')],
+    ['Situação', esc(d.situacao || '—')],
+    ['Área total edificada', m2(d.area_total_edificada_m2)],
+    ['Área líquida', m2(d.area_liquida_m2)],
+    ['Unidades residenciais', fmt(d.unidades_residenciais)],
+    ['Unidades não residenciais', fmt(d.unidades_nao_residenciais)],
+    ['Área gerada transferível', m2(d.area_gerada_transferivel_m2)],
+    ...(p.tipo === 'Gerador' ? [['AGT transferida', m2(d.area_gerada_transferida_m2)]] : []),
+    [p.tipo === 'Gerador' ? 'AER produzida nos receptores' : 'Área equivalente no receptor', m2(d.area_equivalente_receptor_m2)],
+    ['Amis', +d.amis_valor_rs ? `${(+d.amis_valor_rs).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })} · ${esc(d.amis_modalidade)}${+d.amis_unidades ? ` (${d.amis_unidades} UH)` : ''}` : esc(d.amis_modalidade || '—')],
+    ['Pavimentos · altura', `${fmt(d.pavimentos)} · ${d.altura_m ? fmt(d.altura_m, 1) + ' m' : '—'}`],
+    ['Área do terreno', m2(d.area_terreno_m2)],
+  ] : [
+    ['Tipo', `<span class="badge ${classeTipo(p.tipo)}">${p.tipo}</span>`],
     ['Área construída', fmt(d.area_construida_m2) + ' m²'],
     ['Pavimentos', fmt(d.pavimentos)],
     ['Unidades', fmt(d.unidades)],
@@ -328,10 +375,11 @@ function popupProjeto(i, lngLat) {
     ['Zona', esc(d.zona || '—')],
     ['Subárea', esc(d.cenario || '—')],
   ];
-  const pop = new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(lngLat).setHTML(`<div class="pop">
+  const pop = new maplibregl.Popup({ maxWidth: '340px' }).setLngLat(lngLat).setHTML(`<div class="pop">
     <h5>${esc(p.nome)}</h5>
     <table>${linhas.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
-    <div class="muted">${esc(d.lotes_cp || d.lote || '')}<br>Arquivo: ${esc(p.arquivo)}</div>
+    <div class="muted">${esc(d.lotes_cp || d.lote || '')}${d.lotes_cp || d.lote ? '<br>' : ''}Arquivo: ${esc(p.arquivo)}${d.origem_geometria ? ' · geometria: ' + esc(d.origem_geometria) : ''}
+    ${novo ? `<br><a href="beneficios.html" style="color:var(--accent)">Ver benefícios do mês →</a>` : ''}</div>
     ${BOTAO_OBS}</div>`).addTo(map);
   const ring = p.lote || p.pavs[0].coords;
   ligarBotaoObs(pop, { alvo: centroDe(p), bbox: bboxAnel(ring), nome: p.nome, altura: +d.altura_m || null });
@@ -440,18 +488,16 @@ map.once('style.load', async () => {
 
   map.addSource('lic-lote', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addSource('lic', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addLayer({ id: 'lic-lote-fill', type: 'fill', source: 'lic-lote', paint: { 'fill-color': LIC_COLOR, 'fill-opacity': 0.18 } });
-  map.addLayer({ id: 'lic-lote-line', type: 'line', source: 'lic-lote', paint: { 'line-color': LIC_COLOR, 'line-width': 2 } });
+  map.addLayer({ id: 'lic-lote-fill', type: 'fill', source: 'lic-lote', paint: { 'fill-color': corTipo, 'fill-opacity': 0.18 } });
+  map.addLayer({ id: 'lic-lote-line', type: 'line', source: 'lic-lote', paint: { 'line-color': corTipo, 'line-width': 2 } });
   map.addLayer({ id: 'lic', type: 'fill-extrusion', source: 'lic', paint: {
-    'fill-extrusion-color': ['case', ['==', ['get', 'tipo'], 'Gerador'], LIC_COLOR_G, LIC_COLOR],
+    'fill-extrusion-color': corTipo,
     'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'topo'], 'fill-extrusion-opacity': 0.95,
   } });
 
-  // empreendimentos: armazenados ou exemplos
-  let salvos = null;
-  try { salvos = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { salvos = null; }
-  if (Array.isArray(salvos)) { projetos = salvos; desenharLicenciados(); }
-  else await carregarExemplos();
+  // empreendimentos: GeoJSON da subpasta Empreendimentos (Drive ou cópia local) + envios guardados neste navegador
+  await carregarEmpreendimentos();
+  irParaHash();
 
   map.on('moveend', pedirEdificacoes);
   // Nos movimentos programados (fitBounds/flyTo) o MapLibre 4 pode manter a altitude do centro em 0,
@@ -469,11 +515,46 @@ map.once('style.load', async () => {
 async function carregarExemplos() {
   const lista = [];
   for (const ex of EXEMPLOS) {
-    try { lista.push(parseKML(await (await fetch(ex.url)).text(), ex.url.split('/').pop(), ex.tipo)); }
+    try { lista.push({ ...parseKML(await (await fetch(ex.url)).text(), ex.url.split('/').pop(), ex.tipo), origem: 'exemplo' }); }
     catch (e) { console.warn(e); }
   }
-  projetos = []; adicionarProjetos(lista);
+  return lista;
 }
+
+async function carregarEmpreendimentos() {
+  const fonteEl = document.getElementById('fonte-emp');
+  let lista = [];
+  try {
+    const cat = await window.OUSDados.catalogo();
+    const arqs = (cat.empreendimentos || []).filter(a => /\.(geo)?json$/i.test(a.nome));
+    const res = await Promise.allSettled(arqs.map(async a => ({ ...parseGeoJSON(await window.OUSDados.json(a), a.nome, 'Receptor'), origem: 'drive' })));
+    lista = res.filter(r => r.status === 'fulfilled').map(r => r.value);
+    res.filter(r => r.status === 'rejected').forEach(r => console.warn(r.reason));
+    const f = window.OUSDados.fonte();
+    fonteEl.innerHTML = `${esc(f.texto)} · subpasta Empreendimentos: ${lista.length} GeoJSON` +
+      (f.link ? ` · <a href="${f.link}" target="_blank" rel="noopener" style="color:var(--accent)">abrir pasta</a>` : '');
+  } catch (e) {
+    console.warn(e);
+    fonteEl.textContent = 'Não foi possível ler a subpasta Empreendimentos; mostrando os exemplos KML.';
+    lista = await carregarExemplos();
+  }
+  let envios = [];
+  try { envios = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { envios = []; }
+  projetos = [];
+  adicionarProjetos([...lista, ...(Array.isArray(envios) ? envios : [])]);
+}
+
+// mapa.html#OUS-0001/2027 abre o empreendimento (links da aba Benefícios)
+function irParaHash() {
+  const alvo = decodeURIComponent(location.hash.slice(1));
+  if (!alvo) return;
+  const i = projetos.findIndex(p => p.id === alvo || p.props.processo === alvo);
+  if (i < 0) return;
+  const c = centroDe(projetos[i]);
+  map.flyTo({ center: c, zoom: 17.3, pitch: 60, duration: 1400 });
+  map.once('moveend', () => popupProjeto(i, c));
+}
+window.addEventListener('hashchange', irParaHash);
 
 // cliques
 map.on('click', e => {
@@ -535,7 +616,10 @@ document.getElementById('lic-list').onclick = e => {
   map.flyTo({ center: c, zoom: 17.3, pitch: 60, duration: 1400 });
   map.once('moveend', () => popupProjeto(i, c));
 };
-document.getElementById('reset').onclick = () => carregarExemplos();
+document.getElementById('reset').onclick = () => {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) { /* sem armazenamento */ }
+  carregarEmpreendimentos();
+};
 
 const msg = document.getElementById('up-msg');
 async function receber(files) {

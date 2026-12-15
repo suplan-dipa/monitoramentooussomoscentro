@@ -2,11 +2,15 @@
 
 Site estático do protótipo de monitoramento da Operação Urbana Simplificada Somos Centro (Lei nº 12.151/2026, Belo Horizonte).
 
-- `index.html`: indicadores núcleo M01–M10, por trimestre e acumulado. **Os valores são fictícios.**
-- `mapa.html`: mapa 3D com o relevo (MDT reconstruído), as edificações existentes e os empreendimentos licenciados,
-  com vista do observador (nível da rua, céu e horizonte 360°, trajetória do sol).
+- `index.html`: indicadores e metas do art. 3º da minuta do decreto, com linha de base de dez/2026 (planilhas mensais da subpasta INDICADORES).
+- `beneficios.html`: benefícios fiscais e urbanísticos (UR, AGT, AER, Amis, ODC, IPTU/ITBI), das planilhas da subpasta Benefícios.
+- `mapa.html`: mapa 3D com o relevo (MDT reconstruído), as edificações existentes e os empreendimentos (GeoJSON da subpasta
+  Empreendimentos), com vista do observador (nível da rua, céu e horizonte 360°, trajetória do sol).
+
+**Os dados são fictícios.** Com `assets/config.js` preenchido (apiKey), o site lê direto da pasta do Google Drive;
+sem ela, lê a cópia em `dados_drive/`.
 
 O mapa consulta em tempo real os serviços WMS/WFS da IDE BHGEO (bhmap.pbh.gov.br). Se eles estiverem fora do ar,
 o mapa base, a hipsometria e as edificações não aparecem. Os envelopes enviados pelo usuário ficam só no navegador dele.
 
-Publicado a partir de `publicar/` em 17/11/2026.
+Publicado a partir de `publicar/` em 14/12/2026.

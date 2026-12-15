@@ -126,6 +126,8 @@ body.map-page { height: 100vh; display: flex; flex-direction: column; overflow: 
 .lic-item .x { margin-left: auto; border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 15px; line-height: 1; }
 .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 10px; color: #fff; background: var(--ous-red); }
 .badge.gerador { background: #7a0d10; }
+.badge.incentivado { background: #f28e2b; }
+.badge.envio { background: #6b7280; }
 .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .totals .kpi .val { font-size: 16px; }
 .status-line { position: absolute; left: 10px; bottom: 30px; z-index: 2; background: rgba(255,255,255,.92); border-radius: 6px; padding: 4px 9px; font-size: 12px; color: var(--text-secondary); box-shadow: var(--shadow); }
@@ -214,3 +216,33 @@ table.kv td:last-child { text-align: right; font-weight: 600; font-variant-numer
 .ficha-meta table.kv td:last-child { text-align: left; font-weight: 400; }
 .ficha-meta table.kv td:first-child { width: 210px; color: var(--text-secondary); }
 @media (max-width: 760px) { .barra-l { grid-template-columns: 1fr auto; } .barra-l .b { grid-column: 1 / -1; } }
+
+/* Aba Benefícios e metas do art. 3º */
+h2.sec { font-size: 17px; margin: 26px 0 2px; }
+h2.sec:first-of-type { margin-top: 4px; }
+.sec-sub { font-size: 12px; color: var(--text-muted); margin: 0 0 12px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi.big { background: var(--surface-2); box-shadow: var(--shadow); padding: 10px 12px; }
+.kpi.big .val { font-size: 22px; }
+.kpi .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.duo { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-bottom: 4px; }
+.chart-box.tall { height: 250px; }
+table.data td.txt { text-align: left; white-space: normal; min-width: 90px; }
+table.data tfoot td { border-top: 2px solid var(--border); }
+table.data a, .summary a { color: var(--accent); }
+.summary .pill a { text-decoration: none; }
+#art4 table.kv { width: 100%; font-size: 12.5px; }
+#art4 .obs { font-size: 11px; color: var(--text-muted); }
+.meta-bar { position: relative; height: 10px; background: #ecebe7; border-radius: 5px; margin: 12px 0 4px; }
+.meta-bar > i { position: absolute; inset: 0 auto 0 0; background: var(--series-1); border-radius: 5px; }
+.meta-bar > b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-primary); }
+.meta-bar > span { position: absolute; top: 12px; font-size: 10.5px; color: var(--text-muted); transform: translateX(-50%); white-space: nowrap; }
+.art3 { margin-bottom: 26px; }
+.art3-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.art3 .card { gap: 4px; }
+.art3 .card h3 { font-size: 13.5px; }
+.art3 .val { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.art3 .val small { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.art3 .meta-bar { margin-bottom: 18px; }
+.art3 .spark { height: 46px; }
+@media (max-width: 960px) { .duo { grid-template-columns: 1fr; } }
